@@ -1,5 +1,16 @@
 # screenwriter_api_mcp
 
+> **Deprecated.** The ViaInk API now serves its own MCP server at `/mcp` on
+> the API's own origin (`<API origin>/mcp`), with browser sign-in instead of
+> a pasted API key, an env var or a config file. Its tools (one per REST
+> route, plus the script workflow tools ported from here), resources, prompts
+> and the screenplay-format skill live in `screenwriter_api` (`src/mcp/`,
+> `skills/`), next to the routes they wrap; make changes there, not here.
+> Download the plugin from the ViaInk app (API keys, "Use with Claude") or
+> `GET /mcp/plugin.zip`. This stdio server keeps working for existing
+> installs but receives no new tools.
+
+
 MCP server (stdio) that lets a writer's own AI assistant (Claude Code, Claude Desktop, any stdio MCP client) read and edit their ViaInk scripts. A thin local client over the `screenwriter_api` REST API with a personal API key (`fwk_...`). Spec: `../screenwriter_plans/specs/07-mcp-and-skills.md`. Reference implementation: `../shapeshyft_api_mcp`.
 
 Product name is **ViaInk**; technical identifiers keep the old name `fadewright` (env vars `FADEWRIGHT_*`, `~/.fadewright`, `fadewright://` URIs, `X-Client: fadewright-mcp/<version>`, bin `fadewright-mcp`). The two names coexist on purpose — do not "fix" one to the other.
